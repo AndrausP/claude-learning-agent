@@ -178,6 +178,20 @@ will be near-empty until the Writer starts documenting, but the graph structure 
 `graphify-out/` are ready). If the `graphify` command is unavailable, skip this silently and
 note it in the final report — the Writer will initialize it on first use instead.
 
+### 5d2 — Neural Memory (optional, off by default)
+
+Ask once, right after the Step 4 questions: "Enable Neural Memory (associative memory over
+docs/knowledge, needs Node.js >= 18, fully optional)? [no]". Default and any doubt: no.
+
+- **No** → leave `memory.mode` as `"off"` in `.claude/state.json` and skip this step. Nothing else changes.
+- **Yes** → (a) check `node --version`; if Node is missing or older than 18, say so, keep `"off"` and stop;
+  (b) set `memory.mode` to `"local"`; (c) copy `templates/neural/` to `.claude/nirvana/neural/` (always
+  overwrite on re-runs); (d) add these lines to `.gitignore` if it is a git repo and they are missing:
+  `.claude/neural/vectors.json`, `.claude/neural/recalls.jsonl`, `.claude/neural/.lock`; (e) run
+  `node .claude/nirvana/neural/nirvana-memory.js index --as writer` once and report the counts.
+
+Never block `/light` on this step: any failure is reported and the project continues with `"off"`.
+
 ### 5e — Wire the SessionStart hook (banner, session counter, post-compact reminder)
 
 The script is more than a banner. On every session start it:

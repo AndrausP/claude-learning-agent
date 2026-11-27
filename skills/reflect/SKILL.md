@@ -27,6 +27,19 @@ Also read:
 - `docs/modules.md` — current state
 - `docs/decisions.md` — current state
 
+### Step 1b — Neural Memory consolidation (opt-in, `memory.mode` = `local` or `hybrid`)
+
+Locate the engine: the first file that exists among `.claude/nirvana/neural/nirvana-memory.js`, `${CLAUDE_PLUGIN_ROOT}/templates/neural/nirvana-memory.js`, `~/.claude/nirvana-templates/neural/nirvana-memory.js`. Run it from the project root with `node`. If `memory.mode` is `off` or absent, `node` is not installed, the engine file is missing, or any call fails, skip everything below silently and keep using graphify exactly as above: nothing here is required.
+
+1. `node <ENGINE> index --as writer` (refresh the associative index; originals are never rewritten).
+2. `node <ENGINE> consolidate --as writer` — returns **candidates**, it asserts nothing: redundant entries,
+   possible contradictions, recurring problems. Read each one and decide:
+   - real contradiction → `contradict --as writer --old <id> --new <id> --reason "..."`;
+   - recurring pattern worth a synthesis → write it, then `consolidate --as writer --apply <json>` with
+     `[{"title","text","from":[ids],"reason"}]` (originals and their sources stay linked);
+   - redundant entries → mention them in the report; do not delete anything.
+3. Never rewrite hand-edited documents or drop old decisions without a reference.
+
 ## Step 2 — Synthesize
 
 From the pulled context, extract:
@@ -80,5 +93,6 @@ Tell the user what was updated:
 - docs/modules.md — [updated sections or "no changes"]
 - docs/decisions.md — [N decisions logged]
 - graphify — [reindexed / unavailable, skipped]
+- neural memory — [consolidated: N candidates reviewed, N syntheses / off / unavailable]
 - Next auto-sync in N sessions.
 ```

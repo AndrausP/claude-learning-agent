@@ -33,6 +33,9 @@ files in your repo. No server, no SDK, no new tool to learn.
   [graphify](https://github.com/Graphify-Labs/graphify). You stop re-explaining the project.
 - **The plan lives in your repo.** Sprints and tasks are markdown files under `docs/` —
   reviewable in pull requests, readable without Nirvana.
+- **Optional associative memory.** Turn on [Neural Memory](docs/guide/neural-memory.md) and Nirvana also learns *which
+  knowledge relates to which*, strengthens links only with real evidence (passing tests, user confirmation), keeps
+  contradictions instead of overwriting them, and hands each role the context it needs. Off by default, no server.
 - **Business rules that stick.** `/law payment requires a verified user` — the Product Owner
   checks every future task against it.
 - **QA before "done".** Every chain ends in a QA step; a failure goes back to the developer role,
@@ -138,6 +141,7 @@ to any task to watch the hand-offs live. Full walkthrough: [How it works](docs/g
 | `/reflect` | Rebuild `docs/` from the knowledge base. Also runs every N sessions. |
 | `/karma` | Status: agents, sessions, docs, graphify, open sprints and tasks. |
 | `/path` | Show the project's Nirvana settings. |
+| `/brain` | Inspect the optional associative Neural Memory: stats, strongest links, contradictions, local visualizer. |
 
 Installed as a plugin, each command carries the plugin prefix: `/nirvana:light`,
 `/nirvana:bigtask`, and so on. Examples and flags: [Commands](docs/guide/commands.md).
@@ -173,6 +177,7 @@ To update, run `/plugin marketplace update nirvana` (plugin) or re-run `update.p
 - [How it works](docs/guide/how-it-works.md) — the chain step by step, memory, sprints and tasks
 - [Commands](docs/guide/commands.md) — every command with examples and flags
 - [Configuration](docs/guide/configuration.md) — install, update, uninstall, compaction, `state.json`
+- [Neural Memory](docs/guide/neural-memory.md) — optional associative memory: plasticity, role-aware recall, Brain Visualizer, pgvector
 - [Changelog](CHANGELOG.md)
 
 This repo runs Nirvana on itself: its own `CLAUDE.md`, `docs/` and `.claude/` are a live example

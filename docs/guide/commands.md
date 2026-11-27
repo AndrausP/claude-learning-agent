@@ -64,11 +64,26 @@ Product Owner validates all future tasks against it.
 ```
 
 ## `/karma`
-Full system status — 9 agents, sessions, docs, last sync, graphify status, open sprints/tasks.
+Full system status — 9 agents, sessions, docs, last sync, graphify status, open sprints/tasks. With Neural Memory on it also
+shows engine, provider, indexed memories, connections, last consolidation, sync errors and visualizer availability.
 
 ```
 /karma
 ```
+
+## `/brain`
+Read-only inspector for the optional [Neural Memory](neural-memory.md). It never writes anything: the Writer does
+that, inside the chain.
+
+```
+/brain                      # summary: status, stats, strongest connections, contradictions
+/brain query "autenticacao"  # a concept and how it connects
+/brain strong | contradictions | recent
+/brain explain s_ab12cd      # why is this connection strong?
+/brain open                  # start the local Brain Visualizer (127.0.0.1, read-only)
+```
+
+Needs `memory.mode` set to `local` or `hybrid` (answer yes to the Neural Memory question in `/light`) and Node.js >= 18.
 
 ## `/path`
 Show current config from `.claude/state.json` in a readable format.

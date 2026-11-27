@@ -3,6 +3,23 @@
 All notable changes to Nirvana. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Neural Memory (opt-in, `memory.mode` in `.claude/state.json`, off by default): associative memory
+  engine over the existing Markdown knowledge base. Append-only event log, concepts, weighted synapses
+  with evidence, plasticity (reinforce/weaken with auditable history), contradiction handling and
+  role-aware hybrid recall under a token budget. Zero dependencies (Node >= 18 stdlib), optional.
+  See `docs/guide/neural-memory.md`.
+- Neural Memory is wired into the chain: per-role `recall` in `/bigtask` and `/smalltask`, Writer-only learning
+  (`index`, `reinforce`, `contradict`, `ingest`), `/reflect` consolidation (candidates only, never asserted),
+  `/karma` stats and SessionStart hook notices (all silent unless `memory.mode` is `local` or `hybrid`).
+- `/brain` skill (read-only inspector) and the Brain Visualizer: local-only (127.0.0.1) read-only web UI driven by
+  real events over SSE, no dependencies and no build step.
+- Optional PostgreSQL + pgvector backend (`memory.mode: hybrid`, via the `psql` client, no npm driver). Idempotent,
+  isolated per project, model/version-aware, never deletes; falls back to the local index on any error.
+- Installers ship the engine (`templates/neural/`) and the `brain` skill; `/light` offers to enable it.
+
 ## [2.2.0] - 2026-10-29
 
 ### Added

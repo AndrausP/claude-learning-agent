@@ -63,6 +63,20 @@ equals  "manual run without input does not count" "$(count)" "4"
 out="$(cd / && env -u CLAUDE_PROJECT_DIR bash "$PROJ/.claude/hooks/nirvana-banner.sh" < /dev/null)"
 has     "finds the project from the script path" "$out" "Sync automatico pendente"
 
+# Neural Memory (opt-in): silent by default, instructions only when memory.mode is local/hybrid
+out="$(run startup)"
+has_not "memory off by default: no neural notice" "$out" "Memoria neural"
+sed -i.bak 's/"mode": "off"/"mode": "local"/' "$PROJ/.claude/state.json" && rm -f "$PROJ/.claude/state.json.bak"
+mkdir -p "$PROJ/.claude/neural"
+printf '{}
+{}
+' > "$PROJ/.claude/neural/events.jsonl"
+out="$(run startup)"
+has     "memory on: notice with event count" "$out" "Memoria neural ativa (modo local, 2 eventos)"
+has     "memory on: resume hint on startup"  "$out" "para retomar"
+out="$(run compact)"
+has     "memory on: Writer reminder after compact" "$out" "index --as writer"
+
 rm "$PROJ/.claude/state.json"
 out="$(run startup)"; code=$?
 equals  "no state.json: exit 0"              "$code" "0"

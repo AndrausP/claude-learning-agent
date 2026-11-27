@@ -88,3 +88,16 @@ if ($syncDue) {
 if ($source -eq "compact") {
     Write-Output "[nirvana] Contexto compactado. Writer: registre em docs/knowledge/ o que esta sessao decidiu ou aprendeu e ainda nao esta documentado (o resumo da conversa tem o historico) e reindexe o graphify."
 }
+
+# Neural Memory (opt-in): only when memory.mode is local or hybrid in state.json
+$memMode = $state.memory.mode
+if ($memMode -eq "local" -or $memMode -eq "hybrid") {
+    $memEvents = 0
+    if (Test-Path ".claude/neural/events.jsonl") { $memEvents = @(Get-Content ".claude/neural/events.jsonl").Count }
+    Write-Output "[nirvana] Memoria neural ativa (modo $memMode, $memEvents eventos). Broker: antes da cadeia rode recall por papel (ver /bigtask). So o Writer grava (--as writer)."
+    if ($source -eq "compact") {
+        Write-Output "[nirvana] Memoria neural: depois de documentar, Writer rode index --as writer e registre decisoes e erros confirmados (reinforce so com evidencia; contradict quando algo for contrariado)."
+    } elseif ($source -eq "startup" -or $source -eq "resume") {
+        Write-Output "[nirvana] Memoria neural: para retomar, veja tasks in-progress em docs/tasks/ e rode recall com a descricao da tarefa pendente."
+    }
+}

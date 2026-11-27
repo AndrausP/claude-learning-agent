@@ -85,4 +85,17 @@ fi
 if [ "$SOURCE" = "compact" ]; then
   echo "[nirvana] Contexto compactado. Writer: registre em docs/knowledge/ o que esta sessao decidiu ou aprendeu e ainda nao esta documentado (o resumo da conversa tem o historico) e reindexe o graphify."
 fi
+
+# Neural Memory (opt-in): only when memory.mode is local or hybrid in state.json
+MEM_MODE=$(grep -o '"mode"[[:space:]]*:[[:space:]]*"[a-z]*"' "$STATE_FILE" | head -n 1 | grep -o '"[a-z]*"$' | tr -d '"')
+if [ "$MEM_MODE" = "local" ] || [ "$MEM_MODE" = "hybrid" ]; then
+  MEM_EVENTS=0
+  [ -f ".claude/neural/events.jsonl" ] && MEM_EVENTS=$(wc -l < ".claude/neural/events.jsonl" | tr -d ' ')
+  echo "[nirvana] Memoria neural ativa (modo $MEM_MODE, $MEM_EVENTS eventos). Broker: antes da cadeia rode recall por papel (ver /bigtask). So o Writer grava (--as writer)."
+  if [ "$SOURCE" = "compact" ]; then
+    echo "[nirvana] Memoria neural: depois de documentar, Writer rode index --as writer e registre decisoes e erros confirmados (reinforce so com evidencia; contradict quando algo for contrariado)."
+  elif [ "$SOURCE" = "startup" ] || [ "$SOURCE" = "resume" ]; then
+    echo "[nirvana] Memoria neural: para retomar, veja tasks in-progress em docs/tasks/ e rode recall com a descricao da tarefa pendente."
+  fi
+fi
 exit 0

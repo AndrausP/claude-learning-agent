@@ -15,6 +15,8 @@ Read:
 - `docs/knowledge/business-rules.md` (count rules)
 - `docs/knowledge/errors-aprendidos.md`, `docs/knowledge/patterns.md` (count entries)
 - `graphify-out/graph.json` (check exists — graphify status)
+- When `memory.mode` is `local` or `hybrid`: run `node <ENGINE> stats --json` and `node <ENGINE> pg-status --json`
+  (engine lookup as in `/bigtask`; skip silently if unavailable)
 - `docs/sprints/*.md` (excluding `sprint-template.md`) — current sprint status
 - `docs/tasks/*.md` (excluding `task-template.md`) — count by status (planned/in-progress/done)
 
@@ -42,6 +44,16 @@ Read:
     Regras:      [N] explícitas + [N] inferidas
     Erros doc.:  [N] entradas
     Padrões:     [N] entradas
+
+  Neural Memory (only when memory.mode is local/hybrid; otherwise omit this block entirely)
+    Engine:        [ok / unavailable] — mode [local/hybrid], provider [index.provider]/[index.model]
+    Memórias:      [memories] indexadas, [concepts] conceitos, [connections] conexões
+    Plasticidade:  [reinforced] reforçadas, [weakened] enfraquecidas, [inferred] inferidas sem confirmar
+    Contradições:  [openContradictions] abertas | Suspeitas de injeção: [suspicious]
+    Índice:        [index.vectors] vetores, [index.pending] pendentes, compatível: [index.compatible]
+    PostgreSQL:    [pg-status: ok/indisponível/não configurado]
+    Consolidação:  última em [lastConsolidation or "nunca"] | último evento [lastEventAt]
+    Visualizador:  [node + engine disponíveis? → "/brain open" | indisponível]
 
   Sprints & Tasks
     Sprint atual: [nome/status ou "nenhum ativo"]
@@ -71,5 +83,6 @@ Read:
     /reflect    — sync docs now (via graphify)
     /law [rule] — add business rule
     /path       — view full config
+    /brain      — inspect the associative memory (when enabled)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```

@@ -99,6 +99,10 @@ There is no `~/.claude/agents-memory/<agent>.md` per agent. All memory is shared
 - The **Reader** is the only agent allowed to scan the raw project (code, files) when the graph
   doesn't cover what's needed — always hands off to the Writer, never decides alone.
 
+**Optional Neural Memory.** With `memory.mode` set to `local` or `hybrid`, the Broker also pulls a context packet *per role*
+from an associative index over the same Markdown, and the Writer records evidence-backed learning (reinforcing links when
+tests pass, recording contradictions). See [Neural Memory](neural-memory.md). Off by default.
+
 Without [graphify](https://github.com/Graphify-Labs/graphify) installed, the Writer still writes
 the same markdown files; there is just no graph index on top.
 

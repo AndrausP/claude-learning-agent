@@ -42,3 +42,19 @@ conhecimento único e compartilhado por todos os agentes.
 - Nunca sobrescreve — sempre acrescenta com data, sempre cita a task/sprint de origem.
 - É o único agente autorizado a rodar `/graphify add`/`/graphify update` — os demais só
   consultam com `/graphify query`.
+
+## Neural Memory (opt-in: `memory.mode` = `local` ou `hybrid`)
+
+Depois de escrever em `docs/knowledge/`, o Writer também alimenta a memória associativa — e só ele
+(`--as writer`). Se o motor, o `node` ou a chamada falhar, registra o aviso e segue: o Markdown continua
+sendo a fonte de verdade.
+
+1. `node <ENGINE> index --as writer` — idempotente, só pega o que é novo ou mudou.
+2. `reinforce --as writer --edge <id> --evidence test_passed:<ref> --reason "..."` quando QA confirmou
+   uma solução. Evidência válida: `test_passed`, `user_confirmed`, `corroborated`. **Repetir uma
+   informação não é evidência.**
+3. `contradict --as writer --old <id> --new <id> --reason "..."` quando evidência nova contradiz uma
+   memória antiga (nada é apagado; a antiga perde confiança).
+4. Relação tipada clara (`SOLVED_BY`, `CAUSED_BY`, `DEPENDS_ON`, ...) entra via `ingest --as writer
+   --file <json>` com `relations` e evidência.
+5. Nunca grava segredos: o motor redige, mas não escreva credenciais na memória.

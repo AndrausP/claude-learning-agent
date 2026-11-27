@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nirvana Brain</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo"></span><b>Nirvana</b> Brain <span class="live" id="live" title="conexao com o fluxo de eventos"></span></div>
+  <div class="seg" id="viewseg">
+    <button data-view="global" class="on">Global</button>
+    <button data-view="task">Tarefa</button>
+  </div>
+  <div class="search">
+    <input id="q" placeholder="Buscar conceito ou memoria..." autocomplete="off" spellcheck="false">
+    <div class="results" id="results" hidden></div>
+  </div>
+  <div class="filters" id="filters">
+    <label>Modulo <select id="f-module"><option value="">todos</option></select></label>
+    <label>Limite <select id="f-limit"><option>100</option><option selected>150</option><option>300</option><option>500</option></select></label>
+    <label>Forca min. <input id="f-str" type="range" min="0" max="1" step="0.05" value="0"><b id="f-str-v">0</b></label>
+    <label class="chk"><input id="f-concepts" type="checkbox" checked> conceitos</label>
+    <button id="fit" class="btn">Ajustar visao</button>
+  </div>
+</header>
+<main class="layout">
+  <aside class="left">
+    <section id="stats" class="cards"></section>
+    <section id="side-list"></section>
+  </aside>
+  <section class="stage">
+    <canvas id="c"></canvas>
+    <div class="hud" id="hud"></div>
+    <div class="legend" id="legend"></div>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+  <aside class="right" id="detail"><p class="hint">Clique em um no ou em uma conexao para inspecionar. Duplo clique em um no expande a vizinhanca.</p></aside>
+</main>
+<footer class="timeline"><div class="tl-head">Eventos reais <span id="tl-count"></span></div><div id="tl" class="tl"></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

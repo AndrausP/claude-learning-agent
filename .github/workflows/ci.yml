@@ -52,3 +52,42 @@ jobs:
       - name: install.ps1 / update.ps1
         shell: powershell
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\install.ps1; exit $LASTEXITCODE
+
+  neural:
+    name: Neural Memory (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Neural Memory (stdlib only, no install step)
+        run: node --test tests/neural/neural.test.js tests/neural/brain.test.js
+
+  pgvector:
+    name: Neural Memory + PostgreSQL pgvector (real database)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: nirvana
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: psql client
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - name: Tests against a real pgvector
+        env:
+          NIRVANA_TEST_PG: '{"psql":"psql","args":["postgresql://postgres:test@localhost:5432/nirvana"]}'
+        run: node --test tests/neural/neural.test.js tests/neural/brain.test.js

@@ -1,2 +1,8 @@
 graphify-out/
 .claude/state.local.json
+
+# Neural Memory: so o log de eventos (events.jsonl) e versionavel; o resto e derivado
+.claude/neural/vectors.json
+.claude/neural/recalls.jsonl
+.claude/neural/.lock
+.claude/neural/*.tmp

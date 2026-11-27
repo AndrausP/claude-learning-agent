@@ -68,6 +68,12 @@
       "model": "sonnet"
     }
   },
+  "memory": {
+    "mode": "off",
+    "embeddings": { "provider": "local" },
+    "plasticity": { "enabled": true, "learning_rate": 0.1, "decay_enabled": false },
+    "retrieval": { "budgetTokens": 1200, "maxResults": 8 }
+  },
   "tasks": {
     "bigtaskAutoGrill": true,
     "smalltaskAutoExecute": true,

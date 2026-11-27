@@ -8,7 +8,7 @@ NIRVANA_VERSION="2.2.0"
 SKILLS_DIR="$HOME/.claude/skills"
 TEMPLATES_DIR="$HOME/.claude/nirvana-templates"
 VERSION_FILE="$TEMPLATES_DIR/.nirvana-version"
-SKILLS=("light" "bigtask" "smalltask" "reflect" "law" "path" "karma")
+SKILLS=("light" "bigtask" "smalltask" "reflect" "law" "path" "karma" "brain")
 TEMPLATE_FILES=(
     "BEHAVIOR.md" "state.json"
     "docs/architecture.md" "docs/modules.md" "docs/decisions.md"
@@ -18,6 +18,21 @@ TEMPLATE_FILES=(
     "agents/dev-backend.md" "agents/dev-frontend.md" "agents/designer.md"
     "agents/qa.md" "agents/reader.md" "agents/writer.md"
     "hooks/nirvana-banner.ps1" "hooks/nirvana-banner.sh"
+    "neural/nirvana-memory.js"
+    "neural/lib/embed.js"
+    "neural/lib/extract.js"
+    "neural/lib/graph.js"
+    "neural/lib/memory.js"
+    "neural/lib/pg.js"
+    "neural/lib/plasticity.js"
+    "neural/lib/recall.js"
+    "neural/lib/security.js"
+    "neural/lib/server.js"
+    "neural/lib/store.js"
+    "neural/lib/util.js"
+    "neural/viewer/index.html"
+    "neural/viewer/app.js"
+    "neural/viewer/style.css"
 )
 # NIRVANA_REPO_RAW overrides the download source (CI serves the checked-out branch locally)
 REPO_RAW="${NIRVANA_REPO_RAW:-https://raw.githubusercontent.com/AndrausP/nirvana/main}"

@@ -88,6 +88,19 @@ try {
     Equals "manual run without input does not count" (Get-Count) 4
     Has    "finds the project from the script path" $out "Sync automatico pendente"
 
+    # Neural Memory (opt-in): silent by default, instructions only when memory.mode is local/hybrid
+    $out = Invoke-Hook "startup"
+    HasNot "memory off by default: no neural notice" $out "Memoria neural"
+    $state = [IO.File]::ReadAllText("$proj\.claude\state.json") -replace '"mode": "off"', '"mode": "local"'
+    [IO.File]::WriteAllText("$proj\.claude\state.json", $state, $noBom)
+    New-Item -ItemType Directory -Force "$proj\.claude\neural" | Out-Null
+    [IO.File]::WriteAllText("$proj\.claude\neural\events.jsonl", "{}`n{}`n", $noBom)
+    $out = Invoke-Hook "startup"
+    Has    "memory on: notice with event count" $out "Memoria neural ativa (modo local, 2 eventos)"
+    Has    "memory on: resume hint on startup" $out "para retomar"
+    $out = Invoke-Hook "compact"
+    Has    "memory on: Writer reminder after compact" $out "index --as writer"
+
     Remove-Item "$proj\.claude\state.json"
     $out = Invoke-Hook "startup"
     Equals "no state.json: exit 0" $LASTEXITCODE 0
